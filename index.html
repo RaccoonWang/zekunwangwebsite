@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zekun Wang</title>
+  <meta name="description" content="Zekun Wang — AI engineer at Intuit by day, markets tinkerer by night. San Diego, California." />
+  <meta name="theme-color" content="#fbfbfa" />
+  <meta property="og:title" content="Zekun Wang" />
+  <meta property="og:description" content="AI engineer at Intuit by day, markets tinkerer by night. San Diego, California." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/zekun-face.jpg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Zekun Wang",
+    "jobTitle": "Senior AI Engineer",
+    "email": "mailto:zekunwng@gmail.com",
+    "sameAs": ["https://github.com/RaccoonWang"],
+    "worksFor": { "@type": "Organization", "name": "Intuit" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley" }
+  }
+  </script>
+  <style>
+    /* ============ Zekun Wang — personal site ============ */
+    :root {
+      --display: "Sora", -apple-system, sans-serif;
+      --body: "Inter", -apple-system, "Segoe UI", sans-serif;
+      --bg: #fbfbfa;
+      --card: #ffffff;
+      --ink: #1c1d24;
+      --mute: #5f616e;
+      --faint: #94959f;
+      --hair: #e8e8e4;
+      --indigo: #4f46e5;
+      --teal: #0e7490;
+      --grad: linear-gradient(120deg, #4f46e5, #0e7490);
+      --shadow: 0 1px 2px rgba(28, 29, 36, 0.04), 0 12px 32px rgba(28, 29, 36, 0.07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--body); font-size: 16.5px; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: #dbe0fb; }
+    :focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { left: 12px; top: 12px; background: var(--card); border: 1px solid var(--hair); padding: 8px 14px; border-radius: 8px; z-index: 99; }
+
+    .label {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    /* header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251, 251, 250, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hair);
+    }
+    .nav { height: 62px; display: flex; align-items: center; gap: 22px; }
+    .brand { font-family: var(--display); font-weight: 600; font-size: 16.5px; }
+    .nav-links { margin-left: auto; display: flex; gap: 24px; }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: var(--mute);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--indigo); }
+
+    /* hero — text left, portrait right */
+    .hero { padding: 64px 0 20px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 64px; align-items: center;
+    }
+    .hero-photo {
+      margin: 0; position: relative;
+      justify-self: end; width: 100%; max-width: 430px;
+    }
+    .hero-photo img {
+      width: 100%; height: auto;
+      border-radius: 20px; filter: saturate(0.92);
+      box-shadow: var(--shadow);
+    }
+    .hero-photo figcaption {
+      position: absolute; bottom: 14px; right: 14px;
+      background: rgba(251, 251, 250, 0.9); backdrop-filter: blur(6px);
+      border-radius: 999px; padding: 5px 13px;
+      font-size: 12.5px; font-weight: 500; color: var(--mute);
+    }
+    .hero-text h1 { font-size: clamp(40px, 5.8vw, 60px); font-weight: 700; }
+    .hero-line {
+      margin-top: 18px; font-size: clamp(18px, 2.3vw, 22px);
+      color: var(--mute); font-weight: 400; line-height: 1.6; max-width: 44ch;
+    }
+    .hero-line b { color: var(--ink); font-weight: 600; }
+    .hero-line .tint {
+      font-weight: 600;
+      background: var(--grad);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+    .chip {
+      font-size: 13.5px; font-weight: 500; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--hair); background: var(--card); color: var(--mute);
+    }
+    .chip b { font-weight: 600; color: var(--ink); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 27px; border-radius: 999px;
+      background: var(--grad); color: #fff;
+      font-family: var(--body); font-weight: 600; font-size: 15px;
+      border: none; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+      transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(79, 70, 229, 0.32); filter: brightness(1.05); }
+    .btn-ghost {
+      background: var(--card); color: var(--ink);
+      border: 1px solid var(--hair); box-shadow: var(--shadow);
+    }
+    .btn-ghost:hover { border-color: #d4d4dd; filter: none; }
+
+    /* rows */
+    .rows { padding-top: 26px; }
+    .row {
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 36px; padding: 58px 0; border-top: 1px solid var(--hair);
+      align-items: start;
+    }
+    .row:first-child { border-top: none; }
+    .prose { font-size: clamp(17.5px, 2vw, 20px); line-height: 1.7; max-width: 56ch; color: var(--ink); }
+    .prose + .prose { margin-top: 16px; }
+    .prose b { font-weight: 600; }
+    .prose a {
+      background: var(--grad);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-weight: 600; border-bottom: 1.5px solid #c7cdf4;
+    }
+    .prose a:hover { border-bottom-color: var(--indigo); }
+
+    .now-list { display: flex; flex-direction: column; gap: 15px; }
+    .now-list li { display: flex; gap: 16px; align-items: baseline; font-size: 17.5px; }
+    .now-list li::before {
+      content: ""; width: 22px; height: 2px; border-radius: 2px;
+      background: var(--grad); flex-shrink: 0; position: relative; top: -5px;
+    }
+    .now-list b { font-weight: 600; }
+
+    /* jobs */
+    .jobs {
+      background: var(--card); border: 1px solid var(--hair);
+      border-radius: 18px; box-shadow: var(--shadow);
+      padding: 8px 26px; max-width: 640px;
+    }
+    .job { display: flex; align-items: baseline; gap: 15px; padding: 15px 0; }
+    .job + .job { border-top: 1px solid var(--hair); }
+    .job-dot { width: 10px; height: 10px; border-radius: 50%; align-self: center; flex-shrink: 0; background: var(--grad); opacity: 0.9; }
+    .job:nth-child(2) .job-dot { opacity: 0.75; }
+    .job:nth-child(3) .job-dot { opacity: 0.6; }
+    .job:nth-child(4) .job-dot { opacity: 0.48; }
+    .job:nth-child(5) .job-dot { opacity: 0.38; }
+    .job:nth-child(6) .job-dot { opacity: 0.3; }
+    .job-co { font-family: var(--display); font-weight: 600; font-size: 15.5px; min-width: 118px; }
+    .job-role { color: var(--mute); font-size: 14.5px; }
+    .job-when { margin-left: auto; color: var(--faint); font-weight: 500; font-size: 13px; white-space: nowrap; }
+    .jobs-more { margin-top: 18px; font-size: 14.5px; color: var(--mute); }
+    .jobs-more a {
+      background: var(--grad);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-weight: 600; border-bottom: 1.5px solid #c7cdf4;
+    }
+    .jobs-more a:hover { border-bottom-color: var(--indigo); }
+
+    /* photos */
+    .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .photo-grid figure { margin: 0; }
+    .photo-grid img {
+      width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
+      border-radius: 14px; filter: saturate(0.9);
+      transition: transform 0.25s ease;
+    }
+    .photo-grid figure:hover img { transform: scale(1.015); }
+    .photo-grid figcaption { margin-top: 10px; font-size: 13.5px; color: var(--faint); }
+
+    /* contact */
+    .contact-section { padding: 66px 0 96px; }
+    .contact-card {
+      position: relative; overflow: clip;
+      background:
+        radial-gradient(520px 240px at 12% 0%, rgba(255, 255, 255, 0.16), transparent 60%),
+        radial-gradient(460px 260px at 92% 100%, rgba(255, 255, 255, 0.1), transparent 60%),
+        var(--grad);
+      color: #fff; border-radius: 26px;
+      padding: 62px 36px 58px; text-align: center;
+      box-shadow: 0 24px 55px rgba(79, 70, 229, 0.28);
+    }
+    .contact-card h2 { font-size: clamp(28px, 4.2vw, 40px); font-weight: 700; }
+    .contact-card > p { margin: 14px auto 0; max-width: 48ch; color: rgba(255, 255, 255, 0.85); font-size: 16.5px; }
+    .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
+    .btn-white { background: #fff; color: var(--ink); box-shadow: 0 6px 20px rgba(10, 20, 60, 0.25); }
+    .btn-white:hover { filter: none; box-shadow: 0 10px 28px rgba(10, 20, 60, 0.3); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.13); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45); box-shadow: none;
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.2); filter: none; }
+    .contact-meta { margin-top: 24px; font-size: 13.5px; color: rgba(255, 255, 255, 0.72); }
+    .contact-meta a { color: rgba(255, 255, 255, 0.85); border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+    .contact-meta a:hover { color: #fff; border-bottom-color: #fff; }
+
+    /* footer */
+    .site-footer { border-top: 1px solid var(--hair); padding: 22px 0 28px; }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+      font-size: 13.5px; color: var(--faint);
+    }
+    .footer-inner a { color: var(--faint); }
+    .footer-inner a:hover { color: var(--indigo); }
+
+    .reveal { opacity: 0; translate: 0 12px; transition: opacity 0.7s ease, translate 0.7s ease; }
+    .reveal.visible { opacity: 1; translate: 0 0; }
+
+    @media (max-width: 860px) {
+      .hero { padding-top: 44px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+      .hero-photo { justify-self: start; max-width: 460px; }
+    }
+    @media (max-width: 760px) {
+      .row { grid-template-columns: 1fr; gap: 16px; padding: 44px 0; }
+      .photo-grid { grid-template-columns: 1fr; }
+      .job { flex-wrap: wrap; row-gap: 2px; }
+      .job-co { min-width: 0; }
+      .job-role { width: 100%; order: 3; padding-left: 25px; }
+      .nav-links { gap: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; translate: none; transition: none; }
+      .btn:hover { transform: none; }
+      .photo-grid figure:hover img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#main">Zekun Wang</a>
+      <div class="nav-links">
+        <a href="mailto:zekunwng@gmail.com">Email</a>
+        <a href="https://github.com/RaccoonWang" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/Zekun-Wang-Resume.pdf" download>Résumé</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="label reveal">San Diego, California</p>
+          <h1 class="reveal" style="margin-top:14px;">Zekun Wang</h1>
+          <p class="hero-line reveal">
+            <span class="tint">AI engineer at Intuit</span> by day.
+            <b>Markets tinkerer</b> by night — with a homemade bot that trades while I sleep.
+          </p>
+          <div class="chip-row reveal">
+            <span class="chip"><b>9 yrs</b> engineering</span>
+            <span class="chip"><b>1,088</b> commits last year</span>
+            <span class="chip">Berkeley <b>×2</b></span>
+            <span class="chip">formerly NYC &amp; the Bay</span>
+          </div>
+          <div class="hero-actions reveal">
+            <a class="btn" href="mailto:zekunwng@gmail.com">Say hi</a>
+            <a class="btn btn-ghost" href="https://github.com/RaccoonWang" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <figure class="hero-photo reveal">
+          <img src="assets/zekun.jpg"
+               alt="Zekun sitting on a bench in front of the Pepsi-Cola sign in Long Island City"
+               width="758" height="1024" />
+          <figcaption>Long Island City, NYC</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="rows container">
+      <div class="row">
+        <p class="label reveal">About</p>
+        <div>
+          <p class="prose reveal">
+            I build <b>AI copilots for QuickBooks</b> at Intuit — a new product shipped
+            roughly every quarter, shaped by real conversations with the accountants
+            who use them.
+          </p>
+          <p class="prose reveal">
+            After hours I run a homemade bot that trades <b>stocks, forex, and futures</b>
+            around the clock. Berkeley made me an engineer twice over — EECS and
+            Bioengineering — and nine years of backend followed, from FAANG scale to
+            startup scrappy.
+          </p>
+        </div>
+      </div>
+
+      <div class="row">
+        <p class="label reveal">Now</p>
+        <ul class="now-list reveal">
+          <li><span>shipping <b>AI products at Intuit</b>, one roughly every quarter</span></li>
+          <li><span>teaching the trading bot <b>forex and futures</b>, not just stocks</span></li>
+          <li><span>keeping the GitHub graph green — <b>1,088 contributions</b> last year</span></li>
+        </ul>
+      </div>
+
+      <div class="row">
+        <p class="label reveal">Work</p>
+        <div>
+          <ul class="jobs reveal">
+            <li class="job">
+              <span class="job-dot" aria-hidden="true"></span>
+              <span class="job-co">Intuit</span>
+              <span class="job-role">Senior AI Engineer</span>
+              <span class="job-when">2024 — now</span>
+            </li>
+            <li class="job">
+              <span class="job-dot" aria-hidden="true"></span>
+              <span class="job-co">ASML</span>
+              <span class="job-role">Software Engineer</span>
+              <span class="job-when">2024</span>
+            </li>
+            <li class="job">
+              <span class="job-dot" aria-hidden="true"></span>
+              <span class="job-co">Capital One</span>
+              <span class="job-role">Software Engineer</span>
+              <span class="job-when">2022 — 2024</span>
+            </li>
+            <li class="job">
+              <span class="job-dot" aria-hidden="true"></span>
+              <span class="job-co">Attentive</span>
+              <span class="job-role">Software Engineer</span>
+              <span class="job-when">2021 — 2022</span>
+            </li>
+            <li class="job">
+              <span class="job-dot" aria-hidden="true"></span>
+              <span class="job-co">Amazon</span>
+              <span class="job-role">Software Engineer</span>
+              <span class="job-when">2019</span>
+            </li>
+            <li class="job">
+              <span class="job-dot" aria-hidden="true"></span>
+              <span class="job-co">eBay</span>
+              <span class="job-role">Software Engineer</span>
+              <span class="job-when">2018</span>
+            </li>
+          </ul>
+          <p class="jobs-more reveal">The formal version lives in the <a href="assets/Zekun-Wang-Resume.pdf" download>résumé</a>.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <p class="label reveal">Life</p>
+        <div class="photo-grid">
+          <!-- PLACEHOLDER PHOTOS — swap each src for your own (e.g. assets/life-1.jpg) -->
+          <figure class="reveal">
+            <img src="https://picsum.photos/seed/zw-clear2/900/600" alt="Placeholder photo — personal photo coming soon" width="900" height="600" loading="lazy" />
+            <figcaption>personal photo coming soon</figcaption>
+          </figure>
+          <figure class="reveal">
+            <img src="https://picsum.photos/seed/zw-clear3/900/600" alt="Placeholder photo — personal photo coming soon" width="900" height="600" loading="lazy" />
+            <figcaption>this one too</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section container">
+      <div class="contact-card reveal">
+        <h2>Say hi.</h2>
+        <p>Markets, models, or whatever you&rsquo;re building — my inbox is open.</p>
+        <div class="contact-actions">
+          <a class="btn btn-white" href="mailto:zekunwng@gmail.com">zekunwng@gmail.com</a>
+          <a class="btn btn-glass" href="https://github.com/RaccoonWang" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <p class="contact-meta">San Diego, CA · open to anywhere · <a href="assets/Zekun-Wang-Resume.pdf" download>résumé ↓</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Zekun Wang</p>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    var els = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+      els.forEach(function (el) { io.observe(el); });
+    } else {
+      els.forEach(function (el) { el.classList.add("visible"); });
+    }
+  </script>
+</body>
+</html>

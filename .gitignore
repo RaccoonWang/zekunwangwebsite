@@ -1,0 +1,7 @@
+# local design explorations — not part of the deployed site
+drafts/
+
+# local backup of the original photo (site uses assets/zekun.jpg)
+assets/zekun-original.png
+
+.DS_Store
